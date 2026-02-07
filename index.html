@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<style>
+  body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    align-items:flex-start;   /* 🔧 fix */
+    justify-content:center;
+    padding:20px 10px;        /* 🔧 fix */
+    font-family:"Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg,#ffe4ef,#fff);
+    overflow-y:auto;          /* 🔧 fix */
+  }
+
+  .card{
+    position:relative;
+    z-index:2;
+    background:#fff;
+    width:min(620px,96vw);
+    padding:24px;
+    border-radius:20px;
+    text-align:center;
+    border:1px solid #ffc2d8;
+    box-shadow:0 14px 30px rgba(0,0,0,.12);
+  }
+
+  h1{ margin:10px 0; color:#ff4d88; }
+  p{ opacity:.9; }
+
+  input{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border-radius:12px;
+    border:1px solid #ffb6d2;
+    font-size:16px;
+  }
+
+  button{
+    width:100%;
+    margin-top:16px;
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    background:#ff4d88;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+  }
+
+  .photo{
+    display:none;
+    margin-top:18px;
+  }
+  .photo img{
+    width:100%;
+    max-width:460px;
+    border-radius:18px;
+    border:1px solid #ffd1e2;
+    box-shadow:0 10px 24px rgba(0,0,0,.12);
+  }
+
+  /* 🔧 MESSAGE FIX */
+  .msg{
+    display:none;
+    margin-top:20px;
+    padding:20px;
+    border-radius:16px;
+    background:#fff2f7;
+    border:1px dashed #ff8fb6;
+    text-align:left;
+    line-height:1.8;
+    font-size:15.8px;
+    max-height:none;          /* no cut */
+    overflow:visible;
+  }
+
+  .small{
+    margin-top:14px;
+    font-size:13px;
+    opacity:.7;
+  }
+
+  /* ❤️ HEART ANIMATION */
+  #heartsLayer{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:1;
+    overflow:hidden;
+  }
+  .heart{
+    position:absolute;
+    bottom:-30px;
+    animation: floatUp linear forwards;
+  }
+  @keyframes floatUp{
+    0%{transform:translateY(0); opacity:0;}
+    10%{opacity:1;}
+    100%{transform:translateY(-120vh); opacity:0;}
+  }
+</style>
+</head>
+
+<body>
+
+<div id="heartsLayer"></div>
+
+<div class="card">
+  <div style="font-size:30px;">💖</div>
+  <h1>Enter Our Birthdays</h1>
+  <p>Only true love can unlock this surprise 💕</p>
+
+  <input type="date" id="date1">
+  <input type="date" id="date2">
+
+  <button onclick="checkDates()">Open Surprise</button>
+
+  <audio id="bgMusic" loop>
+    <source src="C:\Users\Hp\Desktop\vel\WhatsApp Video 2026-02-07 at 11.00.26 AM.mp3" type="audio/mpeg">
+  </audio>
+
+  <div id="photo" class="photo">
+    <img src="love.jpg" alt="Our Love ❤️">
+  </div>
+
+  <div id="msg" class="msg"></div>
+
+  <div class="small">Made with love ❤️</div>
+</div>
+
+<script>
+const BIRTHDAY_1 = "2002-07-19";
+const BIRTHDAY_2 = "2002-08-30";
+
+let started = false;
+
+function checkDates(){
+  const d1 = date1.value;
+  const d2 = date2.value;
+  const msg = document.getElementById("msg");
+  const photo = document.getElementById("photo");
+
+  msg.style.display = "block";
+  photo.style.display = "none";
+
+  if(!d1 || !d2){
+    msg.innerHTML = "Please enter both birthdays 😊";
+    return;
+  }
+
+  if(d1 === BIRTHDAY_1 && d2 === BIRTHDAY_2){
+    photo.style.display = "block";
+    msg.innerHTML = `
+      <h2 style="color:#ff4d88;">Happy Valentine’s Day ❤️</h2>
+
+      You’re my favorite person in this whole world.<br>
+      Thank you for being in my life and filling my days with love, smiles, and happiness 💕
+      <br><br>
+
+      Every moment with you feels special, and every memory with you is precious.<br>
+      You make my heart feel safe, calm, and complete 🫶
+      <br><br>
+
+      <strong style="color:#ff4d88;">Love you so much, Zihara ❤️</strong><br>
+      Today, tomorrow, and always… you are my forever 💖✨
+    `;
+
+    if(!started){
+      started = true;
+      startHearts();
+      playMusic();
+    }
+
+  } else {
+    msg.innerHTML = "❌ Dates not matched. Try again 💗";
+  }
+}
+
+function playMusic(){
+  const a = document.getElementById("bgMusic");
+  a.volume = 0.55;
+  a.play().catch(()=>{});
+}
+
+function startHearts(){
+  const layer = document.getElementById("heartsLayer");
+  const emojis = ["💖","❤️","💘","💕","🌹","✨"];
+
+  setInterval(()=>{
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    h.style.left = Math.random()*100 + "vw";
+    h.style.fontSize = (18+Math.random()*18) + "px";
+    h.style.animationDuration = (6+Math.random()*4) + "s";
+    layer.appendChild(h);
+    setTimeout(()=>h.remove(), 11000);
+  }, 220);
+}
+</script>
+
+</body>
+</html>
